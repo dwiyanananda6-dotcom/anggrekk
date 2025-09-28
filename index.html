@@ -1,0 +1,143 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Love Berterbangan</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: linear-gradient(180deg, #ffdde1, #ee9ca7);
+      height: 100vh;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+    }
+    .movingText {
+      position: absolute;
+      font-size: 6vw; /* relatif ke layar */
+      color: #fff;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+      white-space: nowrap;
+      animation: moveText 20s linear forwards;
+    }
+    @keyframes moveText {
+      0%   { transform: translateX(100vw) translateY(0); opacity: 1; }
+      100% { transform: translateX(-100vw) translateY(100vh); opacity: 1; }
+    }
+    .love {
+      position: absolute;
+      font-size: 6vw; /* emoji juga ikut skala layar */
+      color: red;
+      animation: floatUp linear forwards;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(100vh) scale(0.6); opacity: 1; }
+      to   { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+    .fotoMelayang {
+      position: absolute;
+      width: 25vw;       /* max 25% lebar layar */
+      max-width: 120px;  /* supaya gak terlalu gede di tablet */
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+      animation: moveFoto linear forwards;
+    }
+    @keyframes moveFoto {
+      0%   { transform: translateX(100vw) translateY(0); opacity: 0.8; }
+      100% { transform: translateX(-100vw) translateY(80vh); opacity: 1; }
+    }
+    audio {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      width: 90vw;       /* biar pas di layar hp */
+      max-width: 300px;
+    }
+    #playBtn {
+      position: fixed;
+      bottom: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      padding: 2vw 5vw;
+      border: none;
+      border-radius: 8px;
+      background: #ff6699;
+      color: white;
+      cursor: pointer;
+      font-size: 4vw;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Musik -->
+  <audio id="bgm" loop controls>
+    <source src="bergema.mp3.mp3" type="audio/mpeg">
+    Browser kamu tidak mendukung audio.
+  </audio>
+
+  <!-- Tombol Play jika autoplay diblok -->
+  <button id="playBtn">▶ Putar Musik</button>
+
+  <script>
+    const texts = [
+      "HALOOOOOO ANGGREKKK 🐒❤️",
+      "KAMUUU LUCU BUANGETTT💕",
+      "jangan nakal ya 😘",
+      "WAHAHWHAWAHWHA😊",
+      "NIH PERMEN🍭"
+    ];
+    let index = 0;
+
+    function showText() {
+      const textEl = document.createElement("div");
+      textEl.className = "movingText";
+      textEl.innerText = texts[index];
+      document.body.appendChild(textEl);
+      index = (index + 1) % texts.length;
+    }
+    showText();
+    setInterval(showText, 5000);
+
+    function createLove() {
+      const love = document.createElement("div");
+      love.className = "love";
+      love.innerText = "❤️";
+      love.style.left = Math.random() * window.innerWidth + "px";
+      love.style.animationDuration = (3 + Math.random() * 3) + "s";
+      document.body.appendChild(love);
+      setTimeout(() => love.remove(), 6000);
+    }
+    setInterval(createLove, 300);
+
+    // Daftar 3 foto
+    const fotoList = [
+      "foto1.jpg.jpeg",
+      "foto2.jpg.jpeg",
+      "foto3.jpg.jpeg"
+    ];
+
+    function createFoto() {
+      const foto = document.createElement("img");
+      foto.src = fotoList[Math.floor(Math.random() * fotoList.length)];
+      foto.className = "fotoMelayang";
+      foto.style.left = Math.random() * window.innerWidth + "px";
+      foto.style.animationDuration = (12 + Math.random() * 8) + "s";
+      document.body.appendChild(foto);
+      setTimeout(() => foto.remove(), 20000);
+    }
+    setInterval(createFoto, 5000); // tiap 5 detik muncul foto baru
+
+    // kalau autoplay diblokir, paksa play setelah klik
+    const bgm = document.getElementById("bgm");
+    document.addEventListener("click", () => {
+      if (bgm.paused) bgm.play();
+    });
+  </script>
+</body>
+</html>
+```
